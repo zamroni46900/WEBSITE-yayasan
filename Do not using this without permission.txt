@@ -1,0 +1,612 @@
+<?php
+
+// Koneksi Database dgn function mysqli("hostname", "username", "password", "namaDatabase" ) 
+$conn = mysqli_connect("localhost", "root", "", "db_yayasan");
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+
+// ---------------------------------------------------------------------------
+// ganti urutan tampil data ORDER BY id DESC -> DATA SANTRI
+$result = mysqli_query($conn, 'SELECT * FROM data_santri');
+
+
+// // ->Result untuk memunculkan data_view dari tabel view 
+// $resultView = mysqli_query($conn, 'SELECT * FROM view_santri_terdaftar');
+
+// ->ambil attribut tertentu dari table_view
+// $resultView = mysqli_query($conn, 'SELECT
+//     foto_santri,
+//     nomor_induk,
+//     nama_santri,
+//     kategori
+// FROM
+//     view_santri_terdaftar;
+// ')
+
+if (!$result) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row = mysqli_fetch_assoc($result)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query($query)
+{
+    global $conn;
+    $result = mysqli_query($conn, $query);
+    $rows = [];
+    while ($row = mysqli_fetch_assoc($result)) {
+        $rows[] = $row;
+    }
+    return $rows;
+}
+
+// ---------------------------------------------------------------------------------
+// ganti urutan tampil data ORDER BY id DESC -> DATA PENGAJAR
+$result2 = mysqli_query($conn, 'SELECT * FROM data_pengajar');
+
+if (!$result2) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row2 = mysqli_fetch_assoc($result2)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query2($query2)
+{
+    global $conn;
+    $result2 = mysqli_query($conn, $query2);
+    $rows2 = [];
+    while ($row2 = mysqli_fetch_assoc($result2)) {
+        $rows2[] = $row2;
+    }
+    return $rows2;
+}
+
+
+// ----------------------------------------------------------------------------
+// ganti urutan tampil data ORDER BY id DESC -> GALERI
+$result3 = mysqli_query($conn, 'SELECT * FROM galeri');
+
+if (!$result3) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row3 = mysqli_fetch_assoc($result3)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query3($query3)
+{
+    global $conn;
+    $result3 = mysqli_query($conn, $query3);
+    $rows3 = [];
+    while ($row3 = mysqli_fetch_assoc($result3)) {
+        $rows3[] = $row3;
+    }
+    return $rows3;
+}
+
+
+// -------------------------------------------------------------------------------
+// ganti urutan tampil data ORDER BY id DESC -> MEDIA
+$result4 = mysqli_query($conn, 'SELECT * FROM media');
+
+if (!$result4) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row4 = mysqli_fetch_assoc($result4)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query4($query4)
+{
+    global $conn;
+    $result4 = mysqli_query($conn, $query4);
+    $rows4 = [];
+    while ($row4 = mysqli_fetch_assoc($result4)) {
+        $rows4[] = $row4;
+    }
+    return $rows4;
+}
+
+
+
+// ---------------------------------------------------->
+// Saran
+$result6 = mysqli_query($conn, 'SELECT * FROM saran');
+
+if (!$result6) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row6 = mysqli_fetch_assoc($result6)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query6($query6)
+{
+    global $conn;
+    $result6 = mysqli_query($conn, $query6);
+    $rows6 = [];
+    while ($row6 = mysqli_fetch_assoc($result6)) {
+        $rows6[] = $row6;
+    }
+    return $rows6;
+}
+
+// ---------------------------------------------------->
+// Viev Data Santri
+$result7 = mysqli_query($conn, 'SELECT * FROM view_santri_diterima');
+
+if (!$result7) {
+    die("Query failed: " . mysqli_error($conn));
+}
+
+// Fetching results
+while ($row7 = mysqli_fetch_assoc($result7)) {
+    // Process $row
+}
+
+// modular dari Pak Shandika Galih
+function query7($query7)
+{
+    global $conn;
+    $result7 = mysqli_query($conn, $query7);
+    $rows7 = [];
+    while ($row7 = mysqli_fetch_assoc($result7)) {
+        $rows7[] = $row7;
+    }
+    return $rows7;
+}
+
+
+
+// --------------------------------------------->
+// Function Tambah Data
+function tambah($data)
+{
+
+    global $conn;
+    $nomor_induk = htmlspecialchars($data["nomor_induk"]);
+    $nama_santri = htmlspecialchars($data["nama_santri"]);
+    $jenis_kelamin = htmlspecialchars($data["jenis_kelamin"]);
+    $TTL = htmlspecialchars($data["TTL"]);
+    $status_anak = htmlspecialchars($data["status_anak"]);
+    $jumlah_saudara = htmlspecialchars($data["jumlah_saudara"]);
+    $alamat = htmlspecialchars($data["alamat"]);
+    $nama_ortu = htmlspecialchars($data["nama_ortu"]);
+    $pendidikan_ortu = htmlspecialchars($data["pendidikan_ortu"]);
+    $pekerjaan_ortu = htmlspecialchars($data["pekerjaan_ortu"]);
+    $alamat_ortu = htmlspecialchars($data["alamat_ortu"]);
+    $no_telp = htmlspecialchars($data["no_telp"]);
+    $status = htmlspecialchars($data["status_daftar"]);
+    $pembelajaran = htmlspecialchars($data["pembelajaran"]);
+
+    // Uploud Gambar
+    $gambar = uploud();
+    if (!$gambar) {
+        return false;
+    }
+
+    // query insert data
+    $query = "INSERT INTO data_santri VALUES('', '$nomor_induk', '$nama_santri', '$jenis_kelamin', '$TTL', '$status_anak', '$jumlah_saudara', '$alamat', '$nama_ortu', '$pendidikan_ortu', '$pekerjaan_ortu', '$alamat_ortu', '$no_telp', '$status', '$pembelajaran', '$gambar')";
+    mysqli_query($conn, $query);
+
+    return mysqli_affected_rows($conn);
+}
+function tambah3($data)
+{
+
+    global $conn;
+    $nomor_antre = htmlspecialchars($data["nomor_antre"]);
+    $tanggal_uploud = htmlspecialchars($data["tanggal_uploud"]);
+    $judul_galeri = htmlspecialchars($data["judul"]);
+    $deskripsi_galeri = htmlspecialchars($data["deskripsi"]);
+
+
+    // Uploud Gambar
+    $gambar = uploud3();
+    if (!$gambar) {
+        return false;
+    }
+
+    // query insert data
+    $query = "INSERT INTO galeri VALUES('', '$nomor_antre', '$judul_galeri', '$gambar', '$tanggal_uploud', '$deskripsi_galeri')";
+    mysqli_query($conn, $query);
+
+    return mysqli_affected_rows($conn);
+}
+
+function tambahmasukkan($data)
+{
+
+
+    global $conn;
+    $kode_pesan = htmlspecialchars($data["kode_pesan"]);
+    $name = htmlspecialchars($data["name"]);
+    $email = htmlspecialchars($data["email"]);
+    $subject = htmlspecialchars($data["subject"]);
+    $pesan = htmlspecialchars($data["message"]);
+    $tgl = htmlspecialchars($data["tanggal_kirim"]);
+
+
+
+
+    // query insert data
+    $query6 = "INSERT INTO saran VALUES('', '$kode_pesan', '$name', '$email', '$subject', '$pesan', '$tgl')";
+    mysqli_query($conn, $query6);
+
+    return mysqli_affected_rows($conn);
+}
+
+
+// ----------------------------------------------->
+// Function Uploud tambah
+function uploud()
+{
+
+    $namaFile = $_FILES["foto_santri"]["name"];
+    $ukuranFile = $_FILES["foto_santri"]["size"];
+    $error = $_FILES["foto_santri"]["error"];
+    $tmpName = $_FILES["foto_santri"]["tmp_name"];
+
+    // check apakah ada gambar yang diuploud
+    if ($error === 4) {
+        echo "<script>
+        alert('Pilih Gambar dahulu!');
+        </script>";
+        return false;
+    }
+
+    // cek apakah yang diuploud adalah gambar
+    $ekstensiGambarValid = ['jpg', 'jpeg', 'png'];
+    // fungsi explode berfungsi untuk memecah string menjadi array dengan sebuah delimiter (yohan.jpg = ('yohan', 'jpg'))
+    $ekstensiGambar = explode('.', $namaFile);
+    // CARA AMBIL FORMAT GAMBAR terakhir(end($ekstensiNama)) && merubah hururf ekstensi file ke huruf ecil semua dengan fungsi (strtolower)
+    $ekstensiGambar = strtolower(end($ekstensiGambar));
+    if (!in_array($ekstensiGambar, $ekstensiGambarValid)) {
+
+        echo "
+        <script>
+            alert ('yang anda uploud bukan gambar!!! ');
+        </script>";
+        return false;
+    }
+
+    // Cek jika Ukurannya terlalu besar
+    if ($ukuranFile > 10000000) {
+        echo "
+        <script>
+            alert ('Ukuran gambar terlalu besar!!! ');
+        </script>";
+        return false;
+    }
+
+    // lolos pengecekan
+    // Generate nama file baru untuk mencegah user lain input dengan ekstensidan nama gambar yang sama sehingga dibuatkan generate string nama yang berbeda dari setiap gambar yang diuploud di situs
+    $namaFileBaru = uniqid();
+    $namaFileBaru .= '.';
+    $namaFileBaru .= $ekstensiGambar;
+
+    // var_dump($namaFileBaru);
+    // die;
+
+
+    move_uploaded_file($tmpName, 'img/data_foto_santri/' . $namaFileBaru);
+
+    return $namaFileBaru;
+}
+function uploud3()
+{
+
+    $namaFile = $_FILES["foto_kegiatan"]["name"];
+    $ukuranFile = $_FILES["foto_kegiatan"]["size"];
+    $error = $_FILES["foto_kegiatan"]["error"];
+    $tmpName = $_FILES["foto_kegiatan"]["tmp_name"];
+
+    // check apakah ada gambar yang diuploud
+    if ($error === 4) {
+        echo "<script>
+        alert('Pilih Gambar dahulu!');
+        </script>";
+        return false;
+    }
+
+    // cek apakah yang diuploud adalah gambar
+    $ekstensiGambarValid = ['jpg', 'jpeg', 'png'];
+    // fungsi explode berfungsi untuk memecah string menjadi array dengan sebuah delimiter (yohan.jpg = ('yohan', 'jpg'))
+    $ekstensiGambar = explode('.', $namaFile);
+    // CARA AMBIL FORMAT GAMBAR terakhir(end($ekstensiNama)) && merubah hururf ekstensi file ke huruf ecil semua dengan fungsi (strtolower)
+    $ekstensiGambar = strtolower(end($ekstensiGambar));
+    if (!in_array($ekstensiGambar, $ekstensiGambarValid)) {
+
+        echo "
+        <script>
+            alert ('yang anda uploud bukan gambar!!! ');
+        </script>";
+        return false;
+    }
+
+    // Cek jika Ukurannya terlalu besar
+    if ($ukuranFile > 10000000) {
+        echo "
+        <script>
+            alert ('Ukuran gambar terlalu besar!!! ');
+        </script>";
+        return false;
+    }
+
+    // lolos pengecekan
+    // Generate nama file baru untuk mencegah user lain input dengan ekstensidan nama gambar yang sama sehingga dibuatkan generate string nama yang berbeda dari setiap gambar yang diuploud di situs
+    $namaFileBaru = uniqid();
+    $namaFileBaru .= '.';
+    $namaFileBaru .= $ekstensiGambar;
+
+    // var_dump($namaFileBaru);
+    // die;
+
+
+    move_uploaded_file($tmpName, '../img/data_foto_galeri/' . $namaFileBaru);
+
+    return $namaFileBaru;
+}
+
+
+// -->
+// function uploud update
+function uploudUpdate()
+{
+
+    $namaFile = $_FILES["foto_santri"]["name"];
+    $ukuranFile = $_FILES["foto_santri"]["size"];
+    $error = $_FILES["foto_santri"]["error"];
+    $tmpName = $_FILES["foto_santri"]["tmp_name"];
+
+    // check apakah ada gambar yang diuploud
+    if ($error === 4) {
+        echo "<script>
+        alert('Pilih Gambar dahulu!');
+        </script>";
+        return false;
+    }
+
+    // cek apakah yang diuploud adalah gambar
+    $ekstensiGambarValid = ['jpg', 'jpeg', 'png'];
+    // fungsi explode berfungsi untuk memecah string menjadi array dengan sebuah delimiter (yohan.jpg = ('yohan', 'jpg'))
+    $ekstensiGambar = explode('.', $namaFile);
+    // CARA AMBIL FORMAT GAMBAR terakhir(end($ekstensiNama)) && merubah hururf ekstensi file ke huruf ecil semua dengan fungsi (strtolower)
+    $ekstensiGambar = strtolower(end($ekstensiGambar));
+    if (!in_array($ekstensiGambar, $ekstensiGambarValid)) {
+
+        echo "
+        <script>
+            alert ('yang anda uploud bukan gambar!!! ');
+        </script>";
+        return false;
+    }
+
+    // Cek jika Ukurannya terlalu besar
+    if ($ukuranFile > 10000000) {
+        echo "
+        <script>
+            alert ('Ukuran gambar terlalu besar!!! ');
+        </script>";
+        return false;
+    }
+
+    // lolos pengecekan
+    // Generate nama file baru untuk mencegah user lain input dengan ekstensidan nama gambar yang sama sehingga dibuatkan generate string nama yang berbeda dari setiap gambar yang diuploud di situs
+    $namaFileBaru = uniqid();
+    $namaFileBaru .= '.';
+    $namaFileBaru .= $ekstensiGambar;
+
+    // var_dump($namaFileBaru);
+    // die;
+
+
+    move_uploaded_file($tmpName, '../img/data_foto_santri/' . $namaFileBaru);
+
+    return $namaFileBaru;
+}
+function uploudUpdate3()
+{
+
+    $namaFile = $_FILES["foto_kegiatan"]["name"];
+    $ukuranFile = $_FILES["foto_kegiatan"]["size"];
+    $error = $_FILES["foto_kegiatan"]["error"];
+    $tmpName = $_FILES["foto_kegiatan"]["tmp_name"];
+
+    // check apakah ada gambar yang diuploud
+    if ($error === 4) {
+        echo "<script>
+        alert('Pilih Gambar dahulu!');
+        </script>";
+        return false;
+    }
+
+    // cek apakah yang diuploud adalah gambar
+    $ekstensiGambarValid = ['jpg', 'jpeg', 'png'];
+    // fungsi explode berfungsi untuk memecah string menjadi array dengan sebuah delimiter (yohan.jpg = ('yohan', 'jpg'))
+    $ekstensiGambar = explode('.', $namaFile);
+    // CARA AMBIL FORMAT GAMBAR terakhir(end($ekstensiNama)) && merubah hururf ekstensi file ke huruf ecil semua dengan fungsi (strtolower)
+    $ekstensiGambar = strtolower(end($ekstensiGambar));
+    if (!in_array($ekstensiGambar, $ekstensiGambarValid)) {
+
+        echo "
+        <script>
+            alert ('yang anda uploud bukan gambar!!! ');
+        </script>";
+        return false;
+    }
+
+    // Cek jika Ukurannya terlalu besar
+    if ($ukuranFile > 10000000) {
+        echo "
+        <script>
+            alert ('Ukuran gambar terlalu besar!!! ');
+        </script>";
+        return false;
+    }
+
+    // lolos pengecekan
+    // Generate nama file baru untuk mencegah user lain input dengan ekstensidan nama gambar yang sama sehingga dibuatkan generate string nama yang berbeda dari setiap gambar yang diuploud di situs
+    $namaFileBaru = uniqid();
+    $namaFileBaru .= '.';
+    $namaFileBaru .= $ekstensiGambar;
+
+    // var_dump($namaFileBaru);
+    // die;
+
+
+    move_uploaded_file($tmpName, '../img/data_foto_galeri/' . $namaFileBaru);
+
+    return $namaFileBaru;
+}
+
+
+
+// ----------------------------------------------------------------------------------->
+// Function Hapus data
+
+// DATA SANTRI
+function hapus($id)
+{
+    global $conn;
+    mysqli_query($conn, "DELETE FROM data_santri WHERE id = $id");
+    return mysqli_affected_rows($conn);
+}
+
+// DATA PENGAJAR
+function hapus2($id)
+{
+    global $conn;
+    mysqli_query($conn, "DELETE FROM data_pengajar WHERE id = $id");
+    return mysqli_affected_rows($conn);
+}
+
+// GALERI
+function hapus3($id)
+{
+    global $conn;
+    mysqli_query($conn, "DELETE FROM galeri WHERE id_galeri = $id");
+    return mysqli_affected_rows($conn);
+}
+
+
+
+
+// --------------------------------------------------------------->
+// Edit data
+
+
+// Function Ubah Data
+// data santri
+function edit($data)
+{
+
+    global $conn;
+    $id = $data["id"];
+    $nomor_induk = htmlspecialchars($data["nomor_induk"]);
+    $nama_santri = htmlspecialchars($data["nama_santri"]);
+    $jenis_kelamin = htmlspecialchars($data["jenis_kelamin"]);
+    $TTL = htmlspecialchars($data["TTL"]);
+    $status_anak = htmlspecialchars($data["status_anak"]);
+    $jumlah_saudara = htmlspecialchars($data["jumlah_saudara"]);
+    $alamat = htmlspecialchars($data["alamat"]);
+    $nama_ortu = htmlspecialchars($data["nama_ortu"]);
+    $pendidikan_ortu = htmlspecialchars($data["pendidikan_ortu"]);
+    $pekerjaan_ortu = htmlspecialchars($data["pekerjaan_ortu"]);
+    $alamat_ortu = htmlspecialchars($data["alamat_ortu"]);
+    $no_telp = htmlspecialchars($data["no_telp"]);
+    $status = htmlspecialchars($data["status_daftar"]);
+    $pembelajaran = htmlspecialchars($data["pembelajaran"]);
+    $gambarLama = htmlspecialchars($data["foto_santri_lama"]);
+
+    // Cek apakah user pilih gambar baru atau tidak
+    if ($_FILES['foto_santri']['error'] === 4) {
+        $gambar = $gambarLama;
+    } else {
+        $gambar = uploudUpdate();
+    }
+
+    // query update data
+    $query = "UPDATE data_santri SET 
+        nomor_induk = '$nomor_induk',
+        nama_santri ='$nama_santri',
+        jenis_kelamin = '$jenis_kelamin',
+        TTL = '$TTL',
+        status_anak = '$status_anak',
+        jumlah_saudara = '$jumlah_saudara',
+        alamat = '$alamat',
+        nama_ortu = '$nama_ortu',
+        pendidikan_ortu = '$pendidikan_ortu',
+        pekerjaan_ortu = '$pekerjaan_ortu',
+        alamat_ortu = '$alamat_ortu',
+        no_telp = '$no_telp',
+        status_daftar = '$status',
+        pembelajaran = '$pembelajaran',
+        foto_santri = '$gambar'
+        WHERE id = $id";
+
+    mysqli_query($conn, $query);
+
+    return mysqli_affected_rows($conn);
+}
+
+
+
+// Edit data Galeri
+function edit3($data)
+{
+
+    global $conn;
+    $id = $data["id"];
+    $judul = htmlspecialchars($data["judul"]);
+    $deskripsi = htmlspecialchars($data["deskripsi"]);
+    $gambarLama = htmlspecialchars($data["foto_kegiatan_lama"]);
+
+    // Cek apakah user pilih gambar baru atau tidak
+    if ($_FILES['foto_kegiatan']['error'] === 4) {
+        $gambar = $gambarLama;
+    } else {
+        $gambar = uploudUpdate3();
+    }
+
+    // query update data
+    $query3 = "UPDATE galeri SET 
+        judul_galeri = '$judul',
+        deskripsi_galeri = '$deskripsi',
+        foto_galeri = '$gambar'
+        WHERE id_galeri = $id";
+
+    mysqli_query($conn, $query3);
+
+    return mysqli_affected_rows($conn);
+}
+
+// ---------------------------------------------------------------------------------->
+// fungsi Cari
+// function cariDataSantri($keyword)
+// {
+//     $query = "SELECT * FROM view_data_santri 
+//     WHERE nama_santri LIKE '%$keyword%' OR 
+//     pembelajaran LIKE '%$keyword%'
+//     ";
+//     return query($query);
+// }
